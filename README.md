@@ -4,6 +4,8 @@ An interactive price-action research demo for US and China A-share stocks and ET
 
 ## Try the demo
 
+[Open the public demo](https://pa-research-agent.atoota717.chatgpt.site). See the [desktop](screenshots/desktop.png) and [mobile](screenshots/mobile.png) previews.
+
 Open [index.html](index.html) in a browser or serve the repository from its root.
 
 ```sh

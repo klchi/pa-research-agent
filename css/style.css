@@ -29,7 +29,7 @@ h3 { font-size: .95rem; }
 .integration { text-underline-offset: 4px; font-size: .875rem; }
 .intro { padding: clamp(38px, 6vw, 75px) 0 33px; }
 .data-label { display: inline-block; padding: 3px 10px; border: 1px solid #536847; background: #26382b; border-radius: 100px; color: var(--accent); font-size: .83rem; }
-.intro h1 { margin: 12px 0 6px; font-size: clamp(2.45rem, 6vw, 5.05rem); line-height: 1.02; letter-spacing: -.074em; }
+.intro h1 { margin: 12px 0 6px; font-size: clamp(2.45rem, 6vw, 5.05rem); line-height: 1.02; letter-spacing: -.045em; }
 .intro p, .muted { color: var(--muted); }
 .workspace { display: grid; grid-template-columns: minmax(280px, 31%) minmax(0, 1fr); align-items: start; gap: 16px; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 15px; overflow: hidden; }
