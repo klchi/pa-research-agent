@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An interactive price-action research demo with synthetic market data.">
+  <title>PA Research Agent</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script defer src="./data/fixtures.js"></script>
+  <script defer src="./js/research.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./" aria-label="PA Research Agent home"><span class="brand-mark" aria-hidden="true">PA</span> PA Research Agent</a>
+      <a class="integration" href="#grok-plan">Grok integration plan</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <span class="data-label">Synthetic data</span>
+      <h1 id="title">Price action research</h1>
+      <p>Screen stocks and ETFs, inspect price structure, and compare fictional events with the chart.</p>
+    </section>
+    <section class="workspace" aria-label="Market research workbench">
+      <section class="panel screener" aria-labelledby="screener-heading">
+        <div class="panel-heading">
+          <h2 id="screener-heading">Market screener</h2>
+          <span id="results-count" class="muted" role="status"></span>
+        </div>
+        <form class="filters" role="search">
+          <label for="query">Ticker or name</label>
+          <input id="query" type="search" placeholder="Try SYN-SPY, ETF, or China" autocomplete="off">
+          <div class="filter-row">
+            <div>
+              <label for="market">Market</label>
+              <select id="market"><option value="">All markets</option><option value="US">US</option><option value="CN">China A-share</option></select>
+            </div>
+            <div>
+              <label for="kind">Asset type</label>
+              <select id="kind"><option value="">All assets</option><option value="ETF">ETF</option><option value="Stock">Stock</option></select>
+            </div>
+          </div>
+        </form>
+        <div id="results" class="results"></div>
+        <p id="no-results" class="empty" hidden>No matches. Clear a filter or try another ticker.</p>
+      </section>
+      <section class="panel instrument" aria-labelledby="instrument-name">
+        <div class="panel-heading instrument-heading">
+          <div>
+            <p id="instrument-meta" class="instrument-meta"></p>
+            <h2 id="instrument-name"></h2>
+            <p id="instrument-summary" class="muted"></p>
+          </div>
+          <div class="quote">
+            <strong id="instrument-price"></strong>
+            <span id="instrument-change"></span>
+          </div>
+        </div>
+        <div class="chart-area">
+          <div class="chart-toolbar">
+            <h3>Daily price</h3>
+            <label class="range-label" for="range">Range
+              <select id="range"><option value="30">30 sessions</option><option value="60">60 sessions</option></select>
+            </label>
+          </div>
+          <canvas id="chart" role="img"></canvas>
+          <div class="legend"><span><i class="up-key"></i> Up session</span><span><i class="down-key"></i> Down session</span><span><i class="ema-key"></i> EMA 20</span><span><i class="event-key"></i> Event</span></div>
+        </div>
+        <div class="metrics">
+          <div><span>Trend</span><strong id="trend"></strong></div>
+          <div><span>EMA 20</span><strong id="ema"></strong></div>
+          <div><span>Prior 10-day high</span><strong id="range-high"></strong></div>
+          <div><span>Setup example</span><strong id="setup"></strong></div>
+        </div>
+        <div class="setup-explain">
+          <h3>Setup rationale</h3><p id="setup-rationale"></p>
+        </div>
+      </section>
+    </section>
+    <section class="panel events" aria-labelledby="events-heading">
+      <div class="panel-heading"><div><h2 id="events-heading">Market events</h2><p class="muted">Fictional examples for the selected instrument.</p></div></div>
+      <div id="event-list"></div>
+    </section>
+    <details class="panel event integration-panel" id="grok-plan">
+      <summary>Grok integration plan</summary>
+      <p>The planned backend will use Grok API and X Search to turn market events into research briefs with cited sources and timestamps. Grok Bot is planned for reviewing a short daily briefing. This demo runs on synthetic fixtures.</p>
+    </details>
+    <noscript><p class="panel empty">Enable JavaScript to use the interactive screener and chart.</p></noscript>
+  </main>
+  <footer class="wrap footer"><span>PA Research Agent</span><span>Synthetic prices and events for product evaluation.</span></footer>
+</body>
+</html>
